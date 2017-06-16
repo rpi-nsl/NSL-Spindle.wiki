@@ -29,3 +29,6 @@
 2. Make sure Docker is installed in your computer. Do a `docker pull nslrpi/spindle-node`. Now you have the docker image in your computer. 
 
 3. Execute steps 4-8 of the previous procedure.
+
+### ***To STOP*** the simulation execute the `~/NSL-Spindle/Vehicle/Vehicle-Node/stopSimulation.sh` file. This will kill all the containers and stop the simulation.
+- [ ] Make simulations Gracefully stop.
