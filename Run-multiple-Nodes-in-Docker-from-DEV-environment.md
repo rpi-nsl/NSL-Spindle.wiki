@@ -1,20 +1,22 @@
-# To run multiple vehicle nodes in the DEV environment (middleware + clusterhead+ nodes in a single host). There are two ways to do it.
-1. Build your own docker image.
-2. Use a preexisting docker image.
+# To run multiple vehicle nodes in the DEV environment (middleware + clusterhead+ nodes in a single host). 
+---
+## There are two ways to do it.
+1. Build your own docker image + Everything Else.
+2. Use a preexisting docker image + Everything Else.
 
-## Build your own docker image.
+## Build your own docker image + Everything Else.
 1. Download ***Apache Kafka*** in your computer to some desired folder. In file `~/kafka/config/server.properties` change the `advertised.listeners=PLAINTEXT://127.0.0.1:9092` to `advertised.listeners=PLAINTEXT://$your_Public_IP:9092`, and then start Zookeeper and Kafka. This will act as your middleware device now. Make sure before you start any docker container, the Kafka+Zookeeper in your middleware is already running.
 
 2. Go inside `~/NSL-Spindle/Vehicle/Vehicle-Node` and run `./build.sh'. This will build a docker image on top of the jar and deploy it to `nslrpi` dockerhub account. 
- - [ ] To Do : Make this flag based so that it can be skipped.
+ - [ ] To Do : Make this flag based so that deployment to dockerhub can be skipped.
 
 3. Now you have the docker image in your computer. I will assume, docker is already installed. If not please refer to [Docker Installation Guide](https://docs.docker.com/engine/installation/).
  
-4. Edit the `runSimulations.sh` file and put $your_public_ip in place of all the `MIDDLEWARE_HOST_NAME` variables inside the file. This makes the docker containers know where the middleware advertised listener port is.
+4. Edit the `runSimulations.sh` file and assign $your_public_ip to all the `MIDDLEWARE_HOST_NAME` variables inside the file. This makes the docker containers know where the middleware advertised listener port is.
 
 5. RUN `./runSimulations.sh $i` where `$i` is the number of node instances you want. The cluster head will be an additional node which will spawn apart from these `$i` nodes.
 
-6. Your docker nodes should be up and running. To check run, `docker ps` and the clusterhead shouls be named as `SPINDLE-CLUSTERHEAD` and the rest as `SPINDLE-NODE$i`.
+6. Your docker nodes should be up and running. To check run, `docker ps`; the clusterhead should be named as `SPINDLE-CLUSTERHEAD` and the rest of the nodes as `SPINDLE-NODE$i`.
 
 7. To use spark, go to `~/NSL-Spindle/Test-Spark-Application/` and point the `/src/main/scala/edu/rpi/cs/nsl/spindle/spark/test/Main.scala` to Middleware IP. Refer to [Quickstart](https://github.com/akaanirban/NSL-Spindle/wiki/QuickStart-Guide) Wiki.
 
