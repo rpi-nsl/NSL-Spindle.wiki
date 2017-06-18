@@ -10,13 +10,13 @@
 2. Go inside `~/NSL-Spindle/Vehicle/Vehicle-Node` and run `./build.sh'. This will build a docker image on top of the jar and deploy it to `nslrpi` dockerhub account. 
  - [ ] To Do : Make this flag based so that deployment to dockerhub can be skipped.
 
-3. Now you have the docker image in your computer. I will assume, docker is already installed. If not please refer to [Docker Installation Guide](https://docs.docker.com/engine/installation/).
+3. Now you have the docker image in your computer. I will assume, docker is already installed. If not please refer to [Docker Installation Guide](https://docs.docker.com/engine/installation/). Also don't forget to add yourself to the docker group to run docker commands as non-root user. [Manage Docker as a non-root user](https://docs.docker.com/engine/installation/linux/linux-postinstall/).
  
 4. Edit the `runSimulations.sh` file and assign $your_public_ip to all the `MIDDLEWARE_HOST_NAME` variables inside the file. This makes the docker containers know where the middleware advertised listener port is.
 
 5. RUN `./runSimulations.sh $i` where `$i` is the number of node instances you want. The cluster head will be an additional node which will spawn apart from these `$i` nodes.
 
-6. Your docker nodes should be up and running. To check run, `docker ps`; the clusterhead should be named as `SPINDLE-CLUSTERHEAD` and the rest of the nodes as `SPINDLE-NODE$i`.
+6. Your docker nodes should be up and running. Also don't forget to add yourself to the docker group to run docker commands as non-root user. [Manage Docker as a non-root user](https://docs.docker.com/engine/installation/linux/linux-postinstall/). To check run, `docker ps`; the clusterhead should be named as `SPINDLE-CLUSTERHEAD` and the rest of the nodes as `SPINDLE-NODE$i`.
 
 7. To use spark, go to `~/NSL-Spindle/Test-Spark-Application/` and point the `/src/main/scala/edu/rpi/cs/nsl/spindle/spark/test/Main.scala` to Middleware IP. Refer to [Quickstart](https://github.com/akaanirban/NSL-Spindle/wiki/QuickStart-Guide) Wiki.
 
@@ -31,4 +31,4 @@
 3. Execute steps 4-8 of the previous procedure.
 
 ### ***To STOP*** the simulation execute the `~/NSL-Spindle/Vehicle/Vehicle-Node/stopSimulation.sh` file. This will kill all the containers and stop the simulation.
-- [ ] Make simulations Gracefully stop.
+- [ ] TO DO: Make simulations Gracefully stop.
