@@ -28,11 +28,9 @@
 ## Use a pre-existing docker image.
 1. Download ***Apache Kafka*** in your computer to some desired folder. In file `~/kafka/config/server.properties` change the `advertised.listeners=PLAINTEXT://127.0.0.1:9092` to `advertised.listeners=PLAINTEXT://$your_Public_IP:9092`, and then start Zookeeper and Kafka. This will act as your middleware device now. Make sure before you start any docker container, the Kafka+Zookeeper in your middleware is already running.
 
-2. Go inside `~/NSL-Spindle/Vehicle/Vehicle-Node` and run `sbt assembly` to build the base Spindle Jar File.
+2. Make sure Docker is installed in your computer. Do a `docker pull nslrpi/spindle-node`. Now you have the docker image in your computer. 
 
-3. Make sure Docker is installed in your computer. Do a `docker pull nslrpi/spindle-node`. Now you have the docker image in your computer. 
+3. Execute steps 5-9 of the previous procedure.
 
-4. Execute steps 5-9 of the previous procedure.
-
-### ***To STOP*** the simulation execute the `~/NSL-Spindle/Vehicle/Vehicle-Node/stopSimulation.sh` file. This will kill all the containers and stop the simulation.
+### ***To STOP*** the simulation execute the `~/NSL-Spindle/Vehicle/Vehicle-Node/stopSimulation.sh` file. This will copy all log files from inside containers to Host and then kill all the containers and stop the simulation.
 - [ ] TO DO: Make simulations Gracefully stop.
