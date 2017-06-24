@@ -36,7 +36,8 @@ This will start the kafka+Zookeeper setup in your local machine and will act as 
 where `$i` is the number of node instances you want. The cluster head will be an additional node which will spawn apart from these `$i` nodes.
 
 6. On executing this, the docker nodes should be up and running as separate docker containers. To check the running containers, run, `docker ps`; the clusterhead should be named as `SPINDLE-CLUSTERHEAD` and the rest of the nodes as `SPINDLE-NODE$i`. The following is a sample output:
-***Add image here***
+[[images/docker_ps_output.jpg]]
+
 7. To use spark, go to `~/NSL-Spindle/Test-Spark-Application/` and point the `/src/main/scala/edu/rpi/cs/nsl/spindle/spark/test/Main.scala` to middle-ware IP. Refer to [Quickstart](https://github.com/akaanirban/NSL-Spindle/wiki/QuickStart-Guide) Wiki.
 
 8. You should be able to see results in the Spark output now.
@@ -75,7 +76,7 @@ This will start the kafka+Zookeeper setup in your local machine and will act as 
 where `$i` is the number of node instances you want. The cluster head will be an additional node which will spawn apart from these `$i` nodes.
 
 7. On executing this, the docker nodes should be up and running as separate docker containers. To check the running containers, run, `docker ps`; the clusterhead should be named as `SPINDLE-CLUSTERHEAD` and the rest of the nodes as `SPINDLE-NODE$i`. The following is a sample output:
-***Add image here***
+[[images/docker_ps_output.jpg]]
 
 8. To use spark, go to `~/NSL-Spindle/Test-Spark-Application/` and point the `/src/main/scala/edu/rpi/cs/nsl/spindle/spark/test/Main.scala` to middle-ware IP. Refer to [Quickstart](https://github.com/akaanirban/NSL-Spindle/wiki/QuickStart-Guide) Wiki.
 
