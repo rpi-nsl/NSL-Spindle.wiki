@@ -5,13 +5,13 @@ Contents:
 ```shell
 > git clone git@github.com:akaanirban/NSL-Spindle.git
 ```
-The code will be saved in `~/Folder_Of_Your_Choice/NSL-Spindle`
-2. [Overall architecture of NSL-Spindle](https://github.com/akaanirban/NSL-Spindle/wiki/Vehicle-Node-Architecture)
-3. [Architecture of Vehicle Node](https://github.com/akaanirban/NSL-Spindle/wiki/Vehicle-Node-Architecture)
-4. [Vehicle Network Project Page](http://nsl.cs.rpi.edu/vanet.html)
-5. [Look into the Data we are using](https://github.com/akaanirban/NSL-Spindle/wiki/Data)
-6. [A Quick Start guide](https://github.com/akaanirban/NSL-Spindle/wiki/QuickStart-Guide)
-7. [If you want to simulate multiple Vehicle nodes on a single machine in Dev Environment](https://github.com/akaanirban/NSL-Spindle/wiki/Run-multiple-Nodes-in-Docker-from-DEV-environment)
+The code will be saved in `~/Folder_Of_Your_Choice/NSL-Spindle`  
+2. [Overall architecture of NSL-Spindle](https://github.com/akaanirban/NSL-Spindle/wiki/Vehicle-Node-Architecture)  
+3. [Architecture of Vehicle Node](https://github.com/akaanirban/NSL-Spindle/wiki/Vehicle-Node-Architecture)  
+4. [Vehicle Network Project Page](http://nsl.cs.rpi.edu/vanet.html)  
+5. [Look into the Data we are using](https://github.com/akaanirban/NSL-Spindle/wiki/Data)  
+6. [A Quick Start guide](https://github.com/akaanirban/NSL-Spindle/wiki/QuickStart-Guide)  
+7. [If you want to simulate multiple Vehicle nodes on a single machine in Dev Environment](https://github.com/akaanirban/NSL-Spindle/wiki/Run-multiple-Nodes-in-Docker-from-DEV-environment)  
 
 
 
