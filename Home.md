@@ -1,11 +1,7 @@
 Welcome to the NSL-Spindle wiki!
 
 Contents:  
-1. How to get the NSL-Spindle code? Go to folder of your choice. RUN:
-```shell
-> git clone git@github.com:akaanirban/NSL-Spindle.git
-```
-The code will be saved in `~/Folder_Of_Your_Choice/NSL-Spindle`  
+1. How to get the NSL-Spindle code? Go to folder of your choice and run `> git clone git@github.com:akaanirban/NSL-Spindle.git` . The code will be saved in `~/Folder_Of_Your_Choice/NSL-Spindle`.  
 2. [Overall architecture of NSL-Spindle](https://github.com/akaanirban/NSL-Spindle/wiki/Vehicle-Node-Architecture)  
 3. [Architecture of Vehicle Node](https://github.com/akaanirban/NSL-Spindle/wiki/Vehicle-Node-Architecture)  
 4. [Vehicle Network Project Page](http://nsl.cs.rpi.edu/vanet.html)  
@@ -23,6 +19,6 @@ The code will be saved in `~/Folder_Of_Your_Choice/NSL-Spindle`
 - [x] Move lucid docker instructions
 - [x] More lucid explanation regarding how to get the Spindle code
 - [x] Switch Running from pre-build docker image to the top
-- [ ] Add sample outputs
-- [ ] Add Test Spark quick start details to the docker pages
+- [x] Add sample outputs of log folder and docker ps
+- [x] Add Test Spark quick start details to the docker pages
 - [ ] Look into Kafka + DSRC integration
