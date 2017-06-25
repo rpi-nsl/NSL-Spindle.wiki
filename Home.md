@@ -2,7 +2,7 @@ Welcome to the NSL-Spindle wiki!
 
 Contents:  
 1. How to get the NSL-Spindle code? Go to folder of your choice and run `> git clone git@github.com:akaanirban/NSL-Spindle.git` . The code will be saved in `~/Folder_Of_Your_Choice/NSL-Spindle`.  
-2. [Overall architecture of NSL-Spindle](https://github.com/akaanirban/NSL-Spindle/wiki/Vehicle-Node-Architecture)  
+2. [Architecture of Development Environment](https://github.com/akaanirban/NSL-Spindle/wiki/Dev-Environment-Architecture)  
 3. [Architecture of Vehicle Node](https://github.com/akaanirban/NSL-Spindle/wiki/Vehicle-Node-Architecture)  
 4. [Vehicle Network Project Page](http://nsl.cs.rpi.edu/vanet.html)  
 5. [Look into the Data we are using](https://github.com/akaanirban/NSL-Spindle/wiki/Data)  
