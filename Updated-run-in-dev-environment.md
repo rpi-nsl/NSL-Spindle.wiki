@@ -32,7 +32,9 @@ where `$i` is the number of node instances you want. The cluster head will be an
 6. On executing this, the docker nodes should be up and running as separate docker containers. To check the running containers, run, `docker ps`; the clusterhead should be named as `SPINDLE-CLUSTERHEAD` and the rest of the nodes as `SPINDLE-NODE$i`. The following is a sample output:
 [[images/docker_ps_output.jpg]]
 
-7. To use spark, go to `~/NSL-Spindle/Test-Spark-Application/` and point the `/src/main/scala/edu/rpi/cs/nsl/spindle/spark/test/Main.scala` to middle-ware IP. Refer to [Configure Test Spark Program](#Configure-Test-Spark-Program).
+7. To use spark, go to `~/NSL-Spindle/Test-Spark-Application/` and run `runSpark.sh`. This will automatically point spark to the middleware. Optionally, refer to [Configure Test Spark Program](#Configure-Test-Spark-Program). 
+
+Note that you must have sbt installed. If you do not, you can [install it here](https://www.scala-sbt.org/1.x/docs/Installing-sbt-on-Linux.html)
 
 8. You should be able to see results in the Spark output now.
 
