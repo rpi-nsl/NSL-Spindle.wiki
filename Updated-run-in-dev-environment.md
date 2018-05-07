@@ -27,7 +27,7 @@ This will pull the spotify kafka docker image and set up the spindle docker brid
 ```shell
 > ./runSimulations.sh $i
 ```
-where `$i` is the number of node instances you want. The cluster head will be an additional node which will spawn apart from these `$i` nodes. Optionally, a second parameter can be used to indicate the number of clusters you want to use, each with `$i` nodes. 
+where `$i` is the number of node instances you want. The cluster head will be an additional node which will spawn apart from these `$i` nodes. Optionally, a second parameter can be used to indicate the number of clusters you want to use, each with `$i` nodes. Note that the clusterhead also acts as a regular node
 
 6. On executing this, the docker nodes should be up and running as separate docker containers. To check the running containers, run, `docker ps`; the clusterhead should be named as `SPINDLE-CLUSTER0-CLUSTERHEAD` and the rest of the nodes as `SPINDLE-CLUSTER0-NODE$i`. The following is a sample output:
 [[images/docker_ps_output.jpg]]
