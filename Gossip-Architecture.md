@@ -1,4 +1,7 @@
+
 The gossip code uses a layered architecture. Each 'layer' should implement [INetworkObserver](https://github.com/rpi-nsl/NSL-Spindle/blob/master/Vehicle/Vehicle-Node/src/main/scala/edu/rpi/cs/nsl/spindle/vehicle/gossip/interfaces/INetworkObserver.java) and [INetworkSender](https://github.com/rpi-nsl/NSL-Spindle/blob/master/Vehicle/Vehicle-Node/src/main/scala/edu/rpi/cs/nsl/spindle/vehicle/gossip/interfaces/INetworkSender.java). This makes it easy to add new layers. 
+
+![](https://docs.google.com/drawings/d/e/2PACX-1vSFIuzFOmaW-SZ8JENt4Jajcs-vAsy_hLaD0RT01Dk9ftD1m2VsOI0He0C73RzD2u72qRvsT1fLYFwU/pub?w=960&h=720)
 
 The gossip 'logic' has two components, an [IGossip](https://github.com/rpi-nsl/NSL-Spindle/blob/master/Vehicle/Vehicle-Node/src/main/scala/edu/rpi/cs/nsl/spindle/vehicle/gossip/interfaces/IGossip.java) which stores and formats the data and an [IGossipProtocol](https://github.com/rpi-nsl/NSL-Spindle/blob/master/Vehicle/Vehicle-Node/src/main/scala/edu/rpi/cs/nsl/spindle/vehicle/gossip/interfaces/IGossipProtocol.java) which implements the actual gossip communication protocol. The IGossip doesn't necessarily need to be aware of the protocol and vice versa.
 
