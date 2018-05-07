@@ -16,7 +16,7 @@ Running this command will download the docker image for the Spindle on your mach
 2. Install Kafka+Zookeeper using a docker image or the provided script. 
 
 `docker pull spotify/kafka`
-This docker image is a self contained kafka instance with zookeeper. Optionally, you can install kafka 
+This docker image is a self contained kafka instance with zookeeper. Optionally, you can install kafka/zookeeper yourself. See instructions below if you want to install it yourself. 
 
 3. Go inside `~/NSL-Spindle/Vehicle/Vehicle-Node` folder. 
 
@@ -27,16 +27,16 @@ This will pull the spotify kafka docker image and set up the spindle docker brid
 ```shell
 > ./runSimulations.sh $i
 ```
-where `$i` is the number of node instances you want. The cluster head will be an additional node which will spawn apart from these `$i` nodes.
+where `$i` is the number of node instances you want. The cluster head will be an additional node which will spawn apart from these `$i` nodes. Optionally, a second parameter can be used to indicate the number of clusters you want to use, each with `$i` nodes. 
 
-6. On executing this, the docker nodes should be up and running as separate docker containers. To check the running containers, run, `docker ps`; the clusterhead should be named as `SPINDLE-CLUSTERHEAD` and the rest of the nodes as `SPINDLE-NODE$i`. The following is a sample output:
+6. On executing this, the docker nodes should be up and running as separate docker containers. To check the running containers, run, `docker ps`; the clusterhead should be named as `SPINDLE-CLUSTER0-CLUSTERHEAD` and the rest of the nodes as `SPINDLE-CLUSTER0-NODE$i`. The following is a sample output:
 [[images/docker_ps_output.jpg]]
 
-7. To use spark, go to `~/NSL-Spindle/Test-Spark-Application/` and run `runSpark.sh`. This will automatically point spark to the middleware. Optionally, refer to [Configure Test Spark Program](#Configure-Test-Spark-Program). 
+7. To use spark, go to `~/NSL-Spindle/Test-Spark-Application/` and run `./runSpark.sh`. This will automatically point spark to the middleware. Optionally, refer to [Configure Test Spark Program](#Configure-Test-Spark-Program). 
 
 Note that you must have sbt installed. If you do not, you can [install it here](https://www.scala-sbt.org/1.x/docs/Installing-sbt-on-Linux.html)
 
-8. You should be able to see results in the Spark output now.
+8. You should be able to see results in the Spark output now. If not, you may want to [set up forwarding for docker bridge networks](https://docs.docker.com/network/bridge/#enable-forwarding-from-docker-containers-to-the-outside-world).
 
 10. To stop the simulation look at [this documentation](#To-Stop).
 
@@ -77,7 +77,7 @@ where `$i` is the number of node instances you want. The cluster head will be an
 
 8. To use spark, go to `~/NSL-Spindle/Test-Spark-Application/` and point the `/src/main/scala/edu/rpi/cs/nsl/spindle/spark/test/Main.scala` to middle-ware IP. Refer to [Configure Test Spark Program](#Configure-Test-Spark-Program).
 
-9. You should be able to see results in the Spark output now.
+9. You should be able to see results in the Spark output now. 
 
 10. To stop the simulation look at [this documentation](#To-Stop).
 
@@ -88,10 +88,19 @@ To stop the simulation, assuming you are already inside the folder: `~/NSL-Spind
 ```shell
 > ./stopSimulation.sh
 ```
+
 This will copy all log files from inside containers to Host and then kill all the containers and stop the simulation. The log files will available inside the folder `~/NSL-Spindle/Vehicle/Vehicle-Node/Node-Logs/` with a separate folder for each node. An example content of `Node-Logs` folder:
 [[images/log_folders.jpg]]
 
+Optionally, you can use the hard stop script to just kill all the running spindle nodes. 
+```shell
+> ./stopSimulation.sh
+```
 
+If you want to pull the log files like before, you can use the catWeight script, which will place the logs in `LogOutput`, overwriting any existing log files. 
+```shell
+> ./catWeight.sh
+```
 <a name="Configure-Test-Spark-Program">
 
 ## Configure Test Spark Program  
